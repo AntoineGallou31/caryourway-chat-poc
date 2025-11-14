@@ -1,0 +1,78 @@
+<div class="client-page">
+  <div class="header">
+    <h1>💬 Service Client</h1>
+    <p>Besoin d'aide ? Démarrez une conversation avec notre équipe</p>
+  </div>
+
+  <!-- Formulaire de connexion -->
+  <div *ngIf="!isSessionCreated" class="login-container">
+    <div class="login-card">
+      <h2>Démarrer une conversation</h2>
+      <p>Entrez votre nom pour commencer</p>
+
+      <div class="form-group">
+        <input
+          type="text"
+          [(ngModel)]="clientName"
+          (keyup.enter)="startChat()"
+          placeholder="Votre nom..."
+          class="name-input"
+          [disabled]="!isConnected">
+      </div>
+
+      <button
+        (click)="startChat()"
+        [disabled]="!clientName.trim() || !isConnected"
+        class="start-button">
+        {{ isConnected ? 'Commencer' : 'Connexion...' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Interface de chat -->
+  <div *ngIf="isSessionCreated" class="chat-container">
+    <div class="chat-header">
+      <div class="header-info">
+        <h3>Conversation avec le service client</h3>
+        <span class="client-name">{{ clientName }}</span>
+      </div>
+      <span class="status" [class.connected]="isConnected">
+        {{ isConnected ? '● En ligne' : '○ Déconnecté' }}
+      </span>
+    </div>
+
+    <div class="messages-container">
+      <div *ngIf="messages.length === 0" class="empty-state">
+        <p>👋 Bonjour {{ clientName }} !</p>
+        <p>Envoyez un message pour démarrer la conversation</p>
+      </div>
+
+      <div *ngFor="let message of messages"
+           class="message"
+           [class.message-sent]="message.sender === 'CLIENT'"
+           [class.message-received]="message.sender === 'COMMERCIAL'">
+        <div class="message-content">
+          <strong>{{ message.sender === 'CLIENT' ? 'Vous' : 'Service Client' }}</strong>
+          <p>{{ message.content }}</p>
+          <span class="timestamp">{{ message.timestamp | date:'HH:mm' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <input
+        type="text"
+        [(ngModel)]="newMessage"
+        (keyup.enter)="sendMessage()"
+        placeholder="Tapez votre message..."
+        [disabled]="!isConnected"
+        class="message-input">
+      <button
+        (click)="sendMessage()"
+        [disabled]="!isConnected || !newMessage.trim()"
+        class="send-button">
+        📤 Envoyer
+      </button>
+    </div>
+  </div>
+</div>

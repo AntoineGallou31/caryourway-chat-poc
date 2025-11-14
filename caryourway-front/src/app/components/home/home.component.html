@@ -1,0 +1,48 @@
+<div class="home-container">
+  <div class="hero">
+    <h1>💬 PoC - Chat en temps réel</h1>
+    <p class="subtitle">Démonstration d'une messagerie instantanée avec WebSocket</p>
+    <p class="description">
+      Cette preuve de concept démontre la faisabilité d'un système de chat en temps réel
+      entre des clients et un service commercial, utilisant Spring Boot WebSocket et Angular.
+    </p>
+  </div>
+
+  <div class="cards-container">
+    <div class="card client-card" (click)="goToClient()">
+      <div class="card-icon">💬</div>
+      <h2>Interface Client</h2>
+      <p>Démarrez une conversation avec le service commercial</p>
+      <ul>
+        <li>Connexion simplifiée (nom uniquement)</li>
+        <li>Échange de messages en temps réel</li>
+        <li>Interface intuitive et moderne</li>
+      </ul>
+      <button class="card-button client-button">Accéder en tant que Client</button>
+    </div>
+
+    <div class="card commercial-card" (click)="goToCommercial()">
+      <div class="card-icon">🎧</div>
+      <h2>Interface Service Commercial</h2>
+      <p>Gérez les conversations avec vos clients</p>
+      <ul>
+        <li>Liste des conversations actives</li>
+        <li>Alertes pour nouveaux messages</li>
+        <li>Gestion multi-conversations</li>
+      </ul>
+      <button class="card-button commercial-button">Accéder au Service Commercial</button>
+    </div>
+  </div>
+
+  <div class="tech-stack">
+    <h3>Technologies utilisées</h3>
+    <div class="tech-badges">
+      <span class="badge">Spring Boot</span>
+      <span class="badge">WebSocket</span>
+      <span class="badge">STOMP</span>
+      <span class="badge">Angular</span>
+      <span class="badge">RxJS</span>
+      <span class="badge">SockJS</span>
+    </div>
+  </div>
+</div>

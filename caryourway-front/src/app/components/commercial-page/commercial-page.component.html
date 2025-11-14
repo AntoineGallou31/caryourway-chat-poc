@@ -1,0 +1,102 @@
+<div class="commercial-page">
+  <div class="header">
+    <h1>🎧 Service Commercial</h1>
+    <span class="status" [class.connected]="isConnected">
+      {{ isConnected ? '● En ligne' : '○ Déconnecté' }}
+    </span>
+  </div>
+
+  <div class="main-container">
+    <!-- Liste des conversations -->
+    <div class="sessions-sidebar">
+      <div class="sidebar-header">
+        <h2>Conversations</h2>
+        <span class="badge">{{ sessions.length }}</span>
+      </div>
+
+      <div class="sessions-list">
+        <div *ngIf="sessions.length === 0" class="empty-sessions">
+          <p>📭</p>
+          <p>Aucune conversation active</p>
+        </div>
+
+        <div *ngFor="let session of sessions"
+             class="session-item"
+             [class.active]="selectedSessionId === session.sessionId"
+             [class.unread]="session.hasUnreadMessages"
+             (click)="selectSession(session)">
+          <div class="session-avatar">
+            {{ session.clientName.charAt(0).toUpperCase() }}
+          </div>
+          <div class="session-info">
+            <div class="session-header-row">
+              <span class="session-name">{{ session.clientName }}</span>
+              <span class="session-time">{{ session.lastMessageAt | date:'HH:mm' }}</span>
+            </div>
+            <div class="session-preview">
+              {{ session.lastMessagePreview }}
+            </div>
+          </div>
+          <div *ngIf="session.hasUnreadMessages" class="unread-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone de conversation -->
+    <div class="chat-area">
+      <div *ngIf="!selectedSessionId" class="no-selection">
+        <div class="no-selection-content">
+          <h2>👈 Sélectionnez une conversation</h2>
+          <p>Choisissez une conversation dans la liste pour commencer</p>
+        </div>
+      </div>
+
+      <div *ngIf="selectedSessionId" class="chat-container">
+        <div class="chat-header">
+          <div class="client-info">
+            <div class="client-avatar">
+              {{ getClientInitial() }}
+            </div>
+            <div>
+              <h3>{{ getSelectedSession()?.clientName }}</h3>
+              <span class="session-id">Session: {{ selectedSessionId.substring(0, 8) }}...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages-container">
+          <div *ngIf="messages.length === 0" class="empty-messages">
+            <p>Aucun message dans cette conversation</p>
+          </div>
+
+          <div *ngFor="let message of messages"
+               class="message"
+               [class.message-sent]="message.sender === 'COMMERCIAL'"
+               [class.message-received]="message.sender === 'CLIENT'">
+            <div class="message-content">
+              <strong>{{ message.sender === 'COMMERCIAL' ? 'Vous' : (getSelectedSession()?.clientName ?? 'Client') }}</strong>
+              <p>{{ message.content }}</p>
+              <span class="timestamp">{{ message.timestamp | date:'HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-container">
+          <input
+            type="text"
+            [(ngModel)]="newMessage"
+            (keyup.enter)="sendMessage()"
+            placeholder="Tapez votre réponse..."
+            [disabled]="!isConnected"
+            class="message-input">
+          <button
+            (click)="sendMessage()"
+            [disabled]="!isConnected || !newMessage.trim()"
+            class="send-button">
+            📤 Envoyer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
